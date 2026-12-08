@@ -1,0 +1,60 @@
+Description: Fix missing time_t definition for sw_64 in gst-ptp-helper
+ The inline libc bindings in libs/gst/helpers/ptp/ffi.rs define time_t only
+ for an explicit list of target_arch values, so the sw_64 (Sunway) target
+ (target_os = "linux", target_env = "gnu") ends up with no definition and
+ building gst-ptp-helper fails with:
+   error[E0412]: cannot find type `time_t` in this scope
+ Add catch-all definitions for unknown gnu linux targets (time_t = c_long,
+ matching glibc on sw_64) and for other unknown linux libc environments.
+ .
+ This restores the fix that was previously carried as
+ 0002-deepin-sw_64-ptp-time_t-fix.diff (commit 0f0dbab) and dropped by the
+ 1.26.2 sync reverts.
+Author: lichenggang <lichenggang@uniontech.com>
+Forwarded: not-needed
+Last-Update: 2026-12-08
+
+Index: gstreamer1.0/libs/gst/helpers/ptp/ffi.rs
+===================================================================
+--- gstreamer1.0.orig/libs/gst/helpers/ptp/ffi.rs
++++ gstreamer1.0/libs/gst/helpers/ptp/ffi.rs
+@@ -689,6 +689,39 @@ pub mod unix {
+         ))]
+         pub type time_t = c_long;
+ 
++        #[cfg(all(
++            target_os = "linux",
++            target_env = "gnu",
++            not(any(
++                target_arch = "x86",
++                target_arch = "x86_64",
++                target_arch = "arm",
++                target_arch = "aarch64",
++                target_arch = "m68k",
++                target_arch = "mips",
++                target_arch = "mips64",
++                target_arch = "powerpc",
++                target_arch = "powerpc64",
++                target_arch = "sparc",
++                target_arch = "sparc64",
++                target_arch = "s390x",
++                target_arch = "riscv32",
++                target_arch = "riscv64",
++                target_arch = "loongarch64",
++            )),
++        ))]
++        pub type time_t = c_long;
++
++        #[cfg(all(
++            target_os = "linux",
++            not(any(
++                target_env = "gnu",
++                target_env = "musl",
++                target_env = "uclibc",
++            )),
++        ))]
++        pub type time_t = c_long;
++
+         #[repr(C)]
+         pub struct timespec {
+             pub tv_sec: time_t,

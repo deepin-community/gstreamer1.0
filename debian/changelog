@@ -1,3 +1,14 @@
+gstreamer1.0 (1.24.6-1deepin3) unstable; urgency=medium
+
+  * Add debian/patches/0002-deepin-sw_64-ptp-time_t-fix.diff: define
+    time_t for unknown gnu linux targets in libs/gst/helpers/ptp/ffi.rs
+    so gst-ptp-helper builds on sw_64. Fixes the unstable-sw64 FTBFS:
+    error[E0412]: cannot find type `time_t` in this scope.
+  * 修复 sw_64 构建失败：为 ffi.rs 内联绑定中未显式列出的 gnu linux
+    目标补充 time_t 定义，使 gst-ptp-helper 可在 sw_64 上编译。
+
+ -- lichenggang <lichenggang@uniontech.com>  Tue, 08 Dec 2026 11:06:06 +0800
+
 gstreamer1.0 (1.24.6-1deepin2) unstable; urgency=medium
 
   * fix(cve): CVE-2026-125704 (unknown) - value: On buffer
