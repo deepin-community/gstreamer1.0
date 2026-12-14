@@ -1,3 +1,4 @@
 0001-deepin-sw_64-support.diff
 0002-deepin-sw_64-ptp-time_t-fix.diff
 CVE-2026-125704.patch
+CVE-2026-145199.patch
