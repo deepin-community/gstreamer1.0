@@ -1,3 +1,12 @@
+gstreamer1.0 (1.24.6-1deepin4) unstable; urgency=medium
+
+  * fix(cve): CVE-2026-145199 (unknown) - value: Bound the nesting depth
+    when parsing from strings   Upstream:
+    https://gitlab.freedesktop.org/gstreamer/gstreamer/-
+    /commit/21c7c7bc3ae4849b02d5f8c9f0d217f0922f09eb
+
+ -- deepin-ci-robot <packages@deepin.org>  Mon, 14 Dec 2026 19:44:44 +0800
+
 gstreamer1.0 (1.24.6-1deepin3) unstable; urgency=medium
 
   * Add debian/patches/0002-deepin-sw_64-ptp-time_t-fix.diff: define
